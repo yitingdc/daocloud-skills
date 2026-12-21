@@ -1993,6 +1993,18 @@ var Specs = []runtime.CommandSpec{
 	},
 	{
 		Group:       "Users",
+		Use:         "create-registration-user",
+		Short:       "Users_CreateRegistrationUser",
+		OperationID: "Users_CreateRegistrationUser",
+		Method:      "POST",
+		PathTpl:     "/apis/ghippo.io/v1alpha1/users/registration",
+		RequestBody: &runtime.RequestBody{
+			Required: true,
+			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "password": &runtime.SchemaSpec{Type: "string"}, "phone": &runtime.SchemaSpec{Type: "string"}, "temporary": &runtime.SchemaSpec{Type: "boolean"}}},
+		},
+	},
+	{
+		Group:       "Users",
 		Use:         "create-user",
 		Short:       "Create a new platform user",
 		Example:     "dce global-management users create-user \\\n  --set name=alice \\\n  --set password=changeme \\\n  --set description=\"Alice from dev team\" \\\n  --set temporary=false\n",
@@ -2150,6 +2162,9 @@ var Specs = []runtime.CommandSpec{
 			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "搜索关键字 (query)", Required: false},
 			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Number of results per page", Required: false, Default: "20", Format: "int32"},
 			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "当前页, 大于等于 0，小于等于 1000 (query, int32)", Required: false, Default: "1", Format: "int32"},
+			{Name: "id", Flag: "id", In: "query", GoType: "string", Help: "Exact user ID filter; must be a UUID when set (non-UUID values are rejected with 400). (query)", Required: false},
+			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "Optional resource filters. When namespace is empty, users are resolved from (query)", Required: false},
+			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "namespace (query)", Required: false},
 		},
 		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "id", "canAuthorize", "createdAt", "description", "email"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
@@ -2534,6 +2549,33 @@ var Specs = []runtime.CommandSpec{
 	},
 	{
 		Group:       "Workspace",
+		Use:         "folder-create-user",
+		Short:       "Workspace_FolderCreateUser",
+		OperationID: "Workspace_FolderCreateUser",
+		Method:      "POST",
+		PathTpl:     "/apis/ghippo.io/v1alpha1/folders/{folderId}/users",
+		Params: []runtime.ParamSpec{
+			{Name: "folderId", Flag: "folder-id", In: "path", GoType: "string", Help: "folderId (path, required, int32)", Required: true, Format: "int32"},
+		},
+		RequestBody: &runtime.RequestBody{
+			Required: true,
+			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "password": &runtime.SchemaSpec{Type: "string"}, "roleNames": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "temporary": &runtime.SchemaSpec{Type: "boolean"}}},
+		},
+	},
+	{
+		Group:       "Workspace",
+		Use:         "folder-delete-user",
+		Short:       "Workspace_FolderDeleteUser",
+		OperationID: "Workspace_FolderDeleteUser",
+		Method:      "DELETE",
+		PathTpl:     "/apis/ghippo.io/v1alpha1/folders/{folderId}/users/{userId}",
+		Params: []runtime.ParamSpec{
+			{Name: "folderId", Flag: "folder-id", In: "path", GoType: "string", Help: "folderId (path, required, int32)", Required: true, Format: "int32"},
+			{Name: "userId", Flag: "user-id", In: "path", GoType: "string", Help: "userId (path, required)", Required: true},
+		},
+	},
+	{
+		Group:       "Workspace",
 		Use:         "folder-list-groups",
 		Short:       "Workspace_FolderListGroups",
 		OperationID: "Workspace_FolderListGroups",
@@ -2706,7 +2748,7 @@ var Specs = []runtime.CommandSpec{
 			{Name: "memberType", Flag: "member-type", In: "query", GoType: "string", Help: "memberType (query)", Required: false},
 			{Name: "roleName", Flag: "role-name", In: "query", GoType: "string", Help: "roleName (query)", Required: false},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"firstname", "folderId", "lastname", "memberId", "memberName", "memberType"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
+		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"canDelete", "firstname", "folderId", "lastname", "memberId", "memberName"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
 	{
 		Group:       "Workspace",
@@ -2721,7 +2763,7 @@ var Specs = []runtime.CommandSpec{
 			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
 			{Name: "memberName", Flag: "member-name", In: "query", GoType: "string", Help: "memberName (query)", Required: false},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"firstname", "lastname", "memberId", "memberName", "memberType", "roleName"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
+		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"canDelete", "firstname", "lastname", "memberId", "memberName", "memberType"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
 	{
 		Group:       "Workspace",

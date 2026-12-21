@@ -4,9 +4,9 @@
 
 - Backend: `swagger`
 - Repository: https://github.com/DaoCloud/daocloud-api-docs.git
-- Pinned tag: `fdb1444c45f1b6daa07b27204906187fb3b72077`
-- Files: `docs/openapi/kpanda/v0.50.1.json`
-- Resolved SHA: `fdb1444c45f1b6daa07b27204906187fb3b72077`
+- Pinned tag: `c6dac08547bc30808953193e5c57ffe0c46cfcae`
+- Files: `docs/openapi/kpanda/v0.52.0.json`
+- Resolved SHA: `c6dac08547bc30808953193e5c57ffe0c46cfcae`
 
 ## Addon
 
@@ -1799,6 +1799,15 @@ dce container-management apps list-deployments \
 - Flags:
   - `--name` (path, required): name specified the cloudshell name.
 
+### `dce container-management cloudshell renew-cloud-shell`
+
+- Summary: RenewCloudShell extends the lifetime of an accessible CloudShell.
+- HTTP: `POST /apis/kpanda.io/v1alpha1/cloudshells/{name}:renew`
+- Auth: required
+- Body: required
+- Flags:
+  - `--name` (path, required): name specifies the CloudShell name.
+
 ## Cluster
 
 ### `dce container-management cluster create-cluster`
@@ -1994,6 +2003,16 @@ dce container-management cluster list-clusters -o json | jq '.items[].name'
   - `--cluster` (path, required): The cluster name of the clustersetting.
 - Output: list path `network`; columns `name`, `enabled`, `externalAddress`, `healthy`, `intelligentDetection`, `setting`
 
+### `dce container-management clustersetting list-cluster-gpu-setting`
+
+- Summary: ListClusterGPUSetting lists the GPU settings of all the clusters.
+- HTTP: `GET /apis/kpanda.io/v1alpha1/asl/settings/gpu`
+- Auth: required
+- Body: none
+- Flags:
+  - `--cluster` (query): cluster filters the clusters, empty means all accessible clusters.
+- Output: list path `items`; columns `cluster`
+
 ### `dce container-management clustersetting list-gpu-setting`
 
 - Summary: ClusterSetting_ListGPUSetting
@@ -2003,7 +2022,7 @@ dce container-management cluster list-clusters -o json | jq '.items[].name'
 - Flags:
   - `--cluster` (path, required): The cluster name of the clustersetting.
   - `--available-enable` (query): if available_enable is true will return available gpu number
-- Output: list path `items`; columns `type`, `alias`, `isDynamic`, `provider`
+- Output: list path `items`; columns `type`, `alias`, `isDynamic`, `productKey`, `provider`, `vendor`
 
 ### `dce container-management clustersetting list-plugins`
 
@@ -4458,6 +4477,8 @@ dce container-management cluster list-clusters -o json | jq '.items[].name'
 - Flags:
   - `--page` (query, default `1`, int32): Page is current page.
   - `--page-size` (query, default `20`, int32): Size is the data number shown per page.
+  - `--cluster` (query): Cluster is the cluster whose workspace users are listed.
+  - `--namespace` (query): Namespace is the namespace whose workspace users are listed.
   - `--name` (query): Name is used for fuzzy search.
 - Output: list path `items`; columns `name`, `id`; pagination `offset`
 
@@ -4528,7 +4549,7 @@ dce container-management cluster list-clusters -o json | jq '.items[].name'
 - Auth: required
 - Body: none
 - Flags: none
-- Output: list path `gpuSetting`; columns `type`, `alias`, `isDynamic`, `provider`
+- Output: list path `gpuSetting`; columns `type`, `alias`, `isDynamic`, `productKey`, `provider`, `vendor`
 
 ## Storage
 

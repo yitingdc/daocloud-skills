@@ -4,9 +4,9 @@
 
 - Backend: `swagger`
 - Repository: https://github.com/DaoCloud/daocloud-api-docs.git
-- Pinned tag: `fdb1444c45f1b6daa07b27204906187fb3b72077`
-- Files: `docs/openapi/skoala/v0.57.2.json`
-- Resolved SHA: `fdb1444c45f1b6daa07b27204906187fb3b72077`
+- Pinned tag: `c6dac08547bc30808953193e5c57ffe0c46cfcae`
+- Files: `docs/openapi/skoala/v0.57.3.json`
+- Resolved SHA: `c6dac08547bc30808953193e5c57ffe0c46cfcae`
 
 ## AIGateway
 

@@ -4,9 +4,9 @@
 
 - Backend: `swagger`
 - Repository: https://github.com/DaoCloud/daocloud-api-docs.git
-- Pinned tag: `fdb1444c45f1b6daa07b27204906187fb3b72077`
-- Files: `docs/openapi/ghippo/v0.49.0.json`
-- Resolved SHA: `fdb1444c45f1b6daa07b27204906187fb3b72077`
+- Pinned tag: `c6dac08547bc30808953193e5c57ffe0c46cfcae`
+- Files: `docs/openapi/ghippo/v1.52.0.json`
+- Resolved SHA: `c6dac08547bc30808953193e5c57ffe0c46cfcae`
 
 ## About
 
@@ -1688,6 +1688,14 @@ echo '{
 - Flags:
   - `--username` (path, required): username
 
+### `dce global-management users create-registration-user`
+
+- Summary: Users_CreateRegistrationUser
+- HTTP: `POST /apis/ghippo.io/v1alpha1/users/registration`
+- Auth: required
+- Body: required
+- Flags: none
+
 ### `dce global-management users create-user`
 
 - Summary: Create a new platform user
@@ -1827,6 +1835,9 @@ dce global-management users create-user-access-token --id <id> \
   - `--search` (query): 搜索关键字
   - `--page-size` (query, default `20`, int32): Number of results per page
   - `--page` (query, default `1`, int32): 当前页, 大于等于 0，小于等于 1000
+  - `--id` (query): Exact user ID filter; must be a UUID when set (non-UUID values are rejected with 400).
+  - `--cluster` (query): Optional resource filters. When namespace is empty, users are resolved from
+  - `--namespace` (query): namespace
 - Output: list path `items`; columns `name`, `id`, `canAuthorize`, `createdAt`, `description`, `email`; pagination `offset`
 - Example:
 
@@ -2157,6 +2168,25 @@ dce global-management workspace create-workspace \
 - Flags:
   - `--workspace-id` (path, required, int32): workspaceId
 
+### `dce global-management workspace folder-create-user`
+
+- Summary: Workspace_FolderCreateUser
+- HTTP: `POST /apis/ghippo.io/v1alpha1/folders/{folderId}/users`
+- Auth: required
+- Body: required
+- Flags:
+  - `--folder-id` (path, required, int32): folderId
+
+### `dce global-management workspace folder-delete-user`
+
+- Summary: Workspace_FolderDeleteUser
+- HTTP: `DELETE /apis/ghippo.io/v1alpha1/folders/{folderId}/users/{userId}`
+- Auth: required
+- Body: none
+- Flags:
+  - `--folder-id` (path, required, int32): folderId
+  - `--user-id` (path, required): userId
+
 ### `dce global-management workspace folder-list-groups`
 
 - Summary: Workspace_FolderListGroups
@@ -2307,7 +2337,7 @@ dce global-management workspace create-workspace \
   - `--member-name` (query): memberName
   - `--member-type` (query): memberType
   - `--role-name` (query): roleName
-- Output: list path `items`; columns `firstname`, `folderId`, `lastname`, `memberId`, `memberName`, `memberType`; pagination `offset`
+- Output: list path `items`; columns `canDelete`, `firstname`, `folderId`, `lastname`, `memberId`, `memberName`; pagination `offset`
 
 ### `dce global-management workspace list-members-roles-by-workspace`
 
@@ -2320,7 +2350,7 @@ dce global-management workspace create-workspace \
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): pageSize
   - `--member-name` (query): memberName
-- Output: list path `items`; columns `firstname`, `lastname`, `memberId`, `memberName`, `memberType`, `roleName`; pagination `offset`
+- Output: list path `items`; columns `canDelete`, `firstname`, `lastname`, `memberId`, `memberName`, `memberType`; pagination `offset`
 
 ### `dce global-management workspace list-resource-quota-types`
 

@@ -4,9 +4,9 @@
 
 - Backend: `swagger`
 - Repository: https://github.com/DaoCloud/daocloud-api-docs.git
-- Pinned tag: `fdb1444c45f1b6daa07b27204906187fb3b72077`
-- Files: `docs/openapi/baize/v0.30.0.json`
-- Resolved SHA: `fdb1444c45f1b6daa07b27204906187fb3b72077`
+- Pinned tag: `c6dac08547bc30808953193e5c57ffe0c46cfcae`
+- Files: `docs/openapi/baize/v0.32.1.json`
+- Resolved SHA: `c6dac08547bc30808953193e5c57ffe0c46cfcae`
 
 ## AnalysisManagement
 
@@ -80,7 +80,7 @@
 - Flags:
   - `--cluster` (path, required): cluster
   - `--workspace` (query, int32): Workspace ID
-- Output: list path `items`; columns `type`, `alias`, `isDynamic`, `provider`
+- Output: list path `items`; columns `type`, `alias`, `isDynamic`, `productKey`, `provider`, `vendor`
 
 ### `dce ai-lab clusterservice list-cluster-namespaces`
 
@@ -179,6 +179,42 @@
   - `--with-used` (query): 是否跳过 PVC 的业务过滤规则。
 - Output: list path `items`; columns `name`, `namespace`, `capacity`, `cluster`, `storageClass`
 
+### `dce ai-lab clusterservice list-rdmas`
+
+- Summary: 获取集群 RDMA 资源策略列表
+- HTTP: `GET /apis/baize.io/v1alpha1/clusters/{cluster}/rdmas`
+- Auth: required
+- Body: none
+- Flags:
+  - `--cluster` (path, required): cluster
+  - `--workspace` (query, int32): workspace
+  - `--namespace` (query): namespace
+  - `--page.total` (query, int64): 总共有多少条目，请求时可以不用传递
+  - `--page.page` (query, int32): 当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage
+  - `--page.page-size` (query, int32): 每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值
+  - `--page.sort` (query): 排序规则，支持字符串和数字类型的字段进行排序
+  - `--page.search` (query): 搜索关键字，支持模糊搜索,精准匹配和高级搜索.
+  - `--queue-name` (query): 可选，按队列名称过滤；传入时基于对应 ClusterQueue 的 spec.resourceGroups 过滤
+- Output: list path `items`; columns `name`
+
+### `dce ai-lab clusterservice list-rdmas2`
+
+- Summary: 获取集群 RDMA 资源策略列表
+- HTTP: `GET /apis/baize.io/v1alpha1/workspaces/{workspace}/clusters/{cluster}/namespaces/{namespace}/rdmas`
+- Auth: required
+- Body: none
+- Flags:
+  - `--workspace` (path, required, int32): workspace
+  - `--cluster` (path, required): cluster
+  - `--namespace` (path, required): namespace
+  - `--page.total` (query, int64): 总共有多少条目，请求时可以不用传递
+  - `--page.page` (query, int32): 当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage
+  - `--page.page-size` (query, int32): 每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值
+  - `--page.sort` (query): 排序规则，支持字符串和数字类型的字段进行排序
+  - `--page.search` (query): 搜索关键字，支持模糊搜索,精准匹配和高级搜索.
+  - `--queue-name` (query): 可选，按队列名称过滤；传入时基于对应 ClusterQueue 的 spec.resourceGroups 过滤
+- Output: list path `items`; columns `name`
+
 ### `dce ai-lab clusterservice list-resource-affinities`
 
 - Summary: 获取集群资源类型、名称列表
@@ -211,6 +247,16 @@
   - `--page.search` (query): 搜索关键字，支持模糊搜索,精准匹配和高级搜索.
 - Output: list path `items`; columns `name`, `allowReclaim`, `cluster`, `isDefault`, `provisioner`
 
+### `dce ai-lab clusterservice sync-cluster-gpu-memory-accounting`
+
+- Summary: 同步集群 GPU 显存计费规则到 Kueue
+- HTTP: `POST /apis/baize.io/v1alpha1/clusters/{cluster}/settings/gpu-resources/sync-kueue`
+- Auth: required
+- Body: none
+- Flags:
+  - `--cluster` (path, required): cluster
+- Output: list path `rules`; columns `memoryResource`, `multiplierResource`
+
 ## CurrentUserService
 
 ### `dce ai-lab currentuserservice list-current-user-ssh-keys`
@@ -234,6 +280,7 @@
   - `--workspace` (path, required, int32): Workspace ID
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
+- Output: list path `warnings`
 
 ### `dce ai-lab datasetmanagement dataset-do-action`
 
@@ -246,6 +293,7 @@
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
+- Output: list path `warnings`
 
 ### `dce ai-lab datasetmanagement delete-dataset`
 
@@ -258,6 +306,7 @@
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
+- Output: list path `warnings`
 
 ### `dce ai-lab datasetmanagement get-dataset`
 
@@ -270,6 +319,7 @@
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
+- Output: list path `warnings`
 
 ### `dce ai-lab datasetmanagement get-dataset-conda-options`
 
@@ -279,6 +329,17 @@
 - Body: none
 - Flags: none
 - Output: list path `pythonVersions`
+
+### `dce ai-lab datasetmanagement get-dataset-nfs-versions`
+
+- Summary: 需要 Developer 权限：devloper-data-management.get
+- HTTP: `GET /apis/baize.io/v1alpha1/workspaces/{workspace}/clusters/{cluster}/datasets/nfs-versions`
+- Auth: required
+- Body: none
+- Flags:
+  - `--workspace` (path, required, int32): workspace
+  - `--cluster` (path, required): cluster
+- Output: list path `supportedNfsVersions`
 
 ### `dce ai-lab datasetmanagement get-dataset-reference-status`
 
@@ -456,6 +517,7 @@ dce ai-lab datasetmanagement list-datasets \
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
+- Output: list path `warnings`
 
 ### `dce ai-lab datasetmanagement validate-data-source-secrets`
 
@@ -554,6 +616,7 @@ dce ai-lab datasetmanagement list-datasets \
   - `--page.search` (query): 搜索关键字，支持模糊搜索,精准匹配和高级搜索.
   - `--only-bind` (query): if true only return bound data.
   - `--all` (query): if true return all projects.
+  - `--is-docker-registry` (query): Docker Registry projects do not require workspace binding.
 - Output: list path `items`; columns `name`, `visible`
 
 ### `dce ai-lab imageservice list-registries`
@@ -821,23 +884,6 @@ dce ai-lab jobsmanagement list-jobs \
   - `--page.sort` (query): 排序规则，支持字符串和数字类型的字段进行排序
   - `--page.search` (query): 搜索关键字，支持模糊搜索,精准匹配和高级搜索.
 - Output: list path `items`; columns `name`, `namespace`, `phase`, `type`, `creationTimestamp`, `uid`
-
-### `dce ai-lab jobsmanagement list-rdmas`
-
-- Summary: 需要 Developer 权限：devloper-job-center.get
-- HTTP: `GET /apis/baize.io/v1alpha1/workspaces/{workspace}/clusters/{cluster}/namespaces/{namespace}/rdmas`
-- Auth: required
-- Body: none
-- Flags:
-  - `--workspace` (path, required, int32): workspace
-  - `--cluster` (path, required): cluster
-  - `--namespace` (path, required): namespace
-  - `--page.total` (query, int64): 总共有多少条目，请求时可以不用传递
-  - `--page.page` (query, int32): 当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage
-  - `--page.page-size` (query, int32): 每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值
-  - `--page.sort` (query): 排序规则，支持字符串和数字类型的字段进行排序
-  - `--page.search` (query): 搜索关键字，支持模糊搜索,精准匹配和高级搜索.
-- Output: list path `items`; columns `name`
 
 ### `dce ai-lab jobsmanagement list-schedulers`
 
@@ -1364,6 +1410,17 @@ dce ai-lab notebookservice list-notebooks \
   - `--cluster` (path, required): cluster
 - Output: list path `flavors`; columns `name`
 
+### `dce ai-lab queuemanagement create-queue2`
+
+- Summary: 需要 Operator 权限：operator-queues.create
+- HTTP: `POST /apis/baize.io/v1alpha1/workspaces/{workspace}/clusters/{cluster}/queues`
+- Auth: required
+- Body: required
+- Flags:
+  - `--workspace` (path, required, int32): 工作空间路由参数或兼容旧版单 Workspace 请求；当 workspaces 非空时共享成员集合以 workspaces 为准。
+  - `--cluster` (path, required): cluster
+- Output: list path `flavors`; columns `name`
+
 ### `dce ai-lab queuemanagement create-resource-flavor`
 
 - Summary: 需要 Operator 权限：operator-resourceflavor.create
@@ -1372,7 +1429,7 @@ dce ai-lab notebookservice list-notebooks \
 - Body: required
 - Flags:
   - `--cluster` (path, required): cluster
-- Output: list path `nodeDetails`; columns `name`, `status.phase`, `arch`
+- Output: list path `gpuGroups`; columns `displayName`, `modelScoped`, `vendor`
 
 ### `dce ai-lab queuemanagement delete-queue`
 
@@ -1381,6 +1438,18 @@ dce ai-lab notebookservice list-notebooks \
 - Auth: required
 - Body: required
 - Flags:
+  - `--cluster` (path, required): cluster
+  - `--name` (path, required): name
+- Output: list path `flavors`; columns `name`
+
+### `dce ai-lab queuemanagement delete-queue2`
+
+- Summary: 需要 Operator 权限：operator-queues.delete
+- HTTP: `DELETE /apis/baize.io/v1alpha1/workspaces/{workspace}/clusters/{cluster}/queues/{name}`
+- Auth: required
+- Body: required
+- Flags:
+  - `--workspace` (path, required, int32): workspace
   - `--cluster` (path, required): cluster
   - `--name` (path, required): name
 - Output: list path `flavors`; columns `name`
@@ -1394,7 +1463,7 @@ dce ai-lab notebookservice list-notebooks \
 - Flags:
   - `--cluster` (path, required): cluster
   - `--name` (path, required): name
-- Output: list path `nodeDetails`; columns `name`, `status.phase`, `arch`
+- Output: list path `gpuGroups`; columns `displayName`, `modelScoped`, `vendor`
 
 ### `dce ai-lab queuemanagement get-queue`
 
@@ -1406,6 +1475,7 @@ dce ai-lab notebookservice list-notebooks \
   - `--cluster` (path, required): cluster
   - `--name` (path, required): name
   - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: QUEUE_TYPE_UNSPECIFIED|KUEUE): 队列类型
+  - `--workspace` (query, int32): workspace
 - Output: list path `flavors`; columns `name`
 
 ### `dce ai-lab queuemanagement get-queue-by-json`
@@ -1415,6 +1485,19 @@ dce ai-lab notebookservice list-notebooks \
 - Auth: required
 - Body: none
 - Flags:
+  - `--cluster` (path, required): cluster
+  - `--name` (path, required): name
+  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: QUEUE_TYPE_UNSPECIFIED|KUEUE): 队列类型
+  - `--workspace` (query, int32): workspace
+
+### `dce ai-lab queuemanagement get-queue-by-json2`
+
+- Summary: 需要 Operator 权限：operator-queues.get
+- HTTP: `GET /apis/baize.io/v1alpha1/workspaces/{workspace}/clusters/{cluster}/queues/{name}/json`
+- Auth: required
+- Body: none
+- Flags:
+  - `--workspace` (path, required, int32): workspace
   - `--cluster` (path, required): cluster
   - `--name` (path, required): name
   - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: QUEUE_TYPE_UNSPECIFIED|KUEUE): 队列类型
@@ -1429,7 +1512,34 @@ dce ai-lab notebookservice list-notebooks \
   - `--cluster` (path, required): cluster
   - `--name` (path, required): name
   - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: QUEUE_TYPE_UNSPECIFIED|KUEUE): 队列类型
+  - `--workspace` (query, int32): workspace
 - Output: list path `workspaces`; columns `referenced`, `workspaceId`
+
+### `dce ai-lab queuemanagement get-queue-reference-status2`
+
+- Summary: 需要 Operator 权限：operator-queues.get
+- HTTP: `GET /apis/baize.io/v1alpha1/workspaces/{workspace}/clusters/{cluster}/queues/{name}/reference-status`
+- Auth: required
+- Body: none
+- Flags:
+  - `--workspace` (path, required, int32): workspace
+  - `--cluster` (path, required): cluster
+  - `--name` (path, required): name
+  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: QUEUE_TYPE_UNSPECIFIED|KUEUE): 队列类型
+- Output: list path `workspaces`; columns `referenced`, `workspaceId`
+
+### `dce ai-lab queuemanagement get-queue2`
+
+- Summary: 需要 Operator 权限：operator-queues.get
+- HTTP: `GET /apis/baize.io/v1alpha1/workspaces/{workspace}/clusters/{cluster}/queues/{name}`
+- Auth: required
+- Body: none
+- Flags:
+  - `--workspace` (path, required, int32): workspace
+  - `--cluster` (path, required): cluster
+  - `--name` (path, required): name
+  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: QUEUE_TYPE_UNSPECIFIED|KUEUE): 队列类型
+- Output: list path `flavors`; columns `name`
 
 ### `dce ai-lab queuemanagement get-resource-flavor`
 
@@ -1440,7 +1550,20 @@ dce ai-lab notebookservice list-notebooks \
 - Flags:
   - `--cluster` (path, required): cluster
   - `--name` (path, required): name
-- Output: list path `nodeDetails`; columns `name`, `status.phase`, `arch`
+  - `--workspace` (query, int32): workspace
+- Output: list path `gpuGroups`; columns `displayName`, `modelScoped`, `vendor`
+
+### `dce ai-lab queuemanagement get-resource-flavor2`
+
+- Summary: 需要 Operator 权限：operator-resourceflavor.get
+- HTTP: `GET /apis/baize.io/v1alpha1/workspaces/{workspace}/clusters/{cluster}/kueue/resourceflavors/{name}`
+- Auth: required
+- Body: none
+- Flags:
+  - `--workspace` (path, required, int32): workspace
+  - `--cluster` (path, required): cluster
+  - `--name` (path, required): name
+- Output: list path `gpuGroups`; columns `displayName`, `modelScoped`, `vendor`
 
 ### `dce ai-lab queuemanagement list-queue-workloads`
 
@@ -1461,6 +1584,25 @@ dce ai-lab notebookservice list-notebooks \
   - `--workspace` (query, int32): Workspace ID
 - Output: list path `items`; columns `name`, `namespace`, `phase`, `creationTimestamp`, `cluster`, `preemptionPolicy`
 
+### `dce ai-lab queuemanagement list-queue-workloads2`
+
+- Summary: 额外支持的搜索、排序字段：queueName,priorityClassName
+- HTTP: `GET /apis/baize.io/v1alpha1/workspaces/{workspace}/clusters/{cluster}/queues/{queueName}/workloads`
+- Auth: required
+- Body: none
+- Flags:
+  - `--workspace` (path, required, int32): optional; when set, only workloads in namespaces bound to this
+  - `--cluster` (path, required): cluster
+  - `--queue-name` (path, required): queueName
+  - `--namespace` (query): namespace
+  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: QUEUE_TYPE_UNSPECIFIED|KUEUE): type
+  - `--page.total` (query, int64): 总共有多少条目，请求时可以不用传递
+  - `--page.page` (query, int32): 当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage
+  - `--page.page-size` (query, int32): 每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值
+  - `--page.sort` (query): 排序规则，支持字符串和数字类型的字段进行排序
+  - `--page.search` (query): 搜索关键字，支持模糊搜索,精准匹配和高级搜索.
+- Output: list path `items`; columns `name`, `namespace`, `phase`, `creationTimestamp`, `cluster`, `preemptionPolicy`
+
 ### `dce ai-lab queuemanagement list-queues`
 
 - Summary: List queues
@@ -1477,7 +1619,8 @@ dce ai-lab notebookservice list-notebooks \
   - `--page.page-size` (query, default `20`, int32): 每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值
   - `--page.sort` (query): 排序规则，支持字符串和数字类型的字段进行排序
   - `--page.search` (query): 搜索关键字，支持模糊搜索,精准匹配和高级搜索.
-- Output: list path `items`; columns `name`, `status.phase`, `type`, `cluster`, `description`, `preemptionWithinClusterQueue`
+  - `--namespace` (query): namespace
+- Output: list path `items`; columns `name`, `status.phase`, `type`, `cluster`, `description`, `namespaceRestricted`
 
 ### `dce ai-lab queuemanagement list-queues2`
 
@@ -1495,7 +1638,27 @@ dce ai-lab notebookservice list-notebooks \
   - `--page.page-size` (query, default `20`, int32): 每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值
   - `--page.sort` (query): 排序规则，支持字符串和数字类型的字段进行排序
   - `--page.search` (query): 搜索关键字，支持模糊搜索,精准匹配和高级搜索.
-- Output: list path `items`; columns `name`, `status.phase`, `type`, `cluster`, `description`, `preemptionWithinClusterQueue`
+  - `--namespace` (query): namespace
+- Output: list path `items`; columns `name`, `status.phase`, `type`, `cluster`, `description`, `namespaceRestricted`
+
+### `dce ai-lab queuemanagement list-queues3`
+
+- Summary: 额外支持的搜索、排序字段：name
+- HTTP: `GET /apis/baize.io/v1alpha1/workspaces/{workspace}/queues`
+- Auth: required
+- Body: none
+- Flags:
+  - `--workspace` (path, required, int32): workspace
+  - `--cluster` (query): cluster
+  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: QUEUE_TYPE_UNSPECIFIED|KUEUE): type
+  - `--resource-flavor` (query): resourceFlavor
+  - `--page.total` (query, int64): 总共有多少条目，请求时可以不用传递
+  - `--page.page` (query, int32): 当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage
+  - `--page.page-size` (query, int32): 每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值
+  - `--page.sort` (query): 排序规则，支持字符串和数字类型的字段进行排序
+  - `--page.search` (query): 搜索关键字，支持模糊搜索,精准匹配和高级搜索.
+  - `--namespace` (query): namespace
+- Output: list path `items`; columns `name`, `status.phase`, `type`, `cluster`, `description`, `namespaceRestricted`
 
 ### `dce ai-lab queuemanagement list-resource-flavors`
 
@@ -1504,6 +1667,23 @@ dce ai-lab notebookservice list-notebooks \
 - Auth: required
 - Body: none
 - Flags:
+  - `--cluster` (path, required): cluster
+  - `--page.total` (query, int64): 总共有多少条目，请求时可以不用传递
+  - `--page.page` (query, int32): 当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage
+  - `--page.page-size` (query, int32): 每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值
+  - `--page.sort` (query): 排序规则，支持字符串和数字类型的字段进行排序
+  - `--page.search` (query): 搜索关键字，支持模糊搜索,精准匹配和高级搜索.
+  - `--workspace` (query, int32): workspace
+- Output: list path `items`; columns `name`, `creationTimestamp`, `cluster`, `default`, `topologyName`
+
+### `dce ai-lab queuemanagement list-resource-flavors2`
+
+- Summary: 额外支持的搜索、排序字段：name
+- HTTP: `GET /apis/baize.io/v1alpha1/workspaces/{workspace}/clusters/{cluster}/kueue/resourceflavors`
+- Auth: required
+- Body: none
+- Flags:
+  - `--workspace` (path, required, int32): workspace
   - `--cluster` (path, required): cluster
   - `--page.total` (query, int64): 总共有多少条目，请求时可以不用传递
   - `--page.page` (query, int32): 当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage
@@ -1538,6 +1718,18 @@ dce ai-lab notebookservice list-notebooks \
   - `--name` (path, required): name
 - Output: list path `flavors`; columns `name`
 
+### `dce ai-lab queuemanagement update-queue2`
+
+- Summary: 需要 Operator 权限：operator-queues.update
+- HTTP: `PUT /apis/baize.io/v1alpha1/workspaces/{workspace}/clusters/{cluster}/queues/{name}`
+- Auth: required
+- Body: required
+- Flags:
+  - `--workspace` (path, required, int32): 工作空间路由参数或兼容旧版单 Workspace 请求；当 workspaces 非空时共享成员集合以 workspaces 为准。
+  - `--cluster` (path, required): cluster
+  - `--name` (path, required): name
+- Output: list path `flavors`; columns `name`
+
 ### `dce ai-lab queuemanagement update-resource-flavor`
 
 - Summary: 需要 Operator 权限：operator-resourceflavor.update
@@ -1547,7 +1739,7 @@ dce ai-lab notebookservice list-notebooks \
 - Flags:
   - `--cluster` (path, required): cluster
   - `--name` (path, required): name
-- Output: list path `nodeDetails`; columns `name`, `status.phase`, `arch`
+- Output: list path `gpuGroups`; columns `displayName`, `modelScoped`, `vendor`
 
 ## WorkspaceService
 

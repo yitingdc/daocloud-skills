@@ -4,9 +4,9 @@
 
 - Backend: `swagger`
 - Repository: https://github.com/DaoCloud/daocloud-api-docs.git
-- Pinned tag: `fdb1444c45f1b6daa07b27204906187fb3b72077`
-- Files: `docs/openapi/mcamel/postgresql/postgresql-v0.22.1.json`
-- Resolved SHA: `fdb1444c45f1b6daa07b27204906187fb3b72077`
+- Pinned tag: `c6dac08547bc30808953193e5c57ffe0c46cfcae`
+- Files: `docs/openapi/mcamel/postgresql/postgresql-v0.23.0.json`
+- Resolved SHA: `c6dac08547bc30808953193e5c57ffe0c46cfcae`
 
 ## CloudShellService
 

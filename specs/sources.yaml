@@ -1,37 +1,38 @@
-# All daocloud-api-docs sources are pinned to the same upstream commit
-# (main HEAD as of 2026-10-15). Bump them together when refreshing specs.
+# All daocloud-api-docs sources are pinned to one upstream commit for the
+# dce5-installer v1.47.0 baseline. See specs/releases/dce5-installer-v1.47.0.yaml
+# for the installer module versions and API-spec coverage.
 sources:
   ghippo:
     display_name: global-management
     repo_url: https://github.com/DaoCloud/daocloud-api-docs.git
-    pinned_tag: fdb1444c45f1b6daa07b27204906187fb3b72077
+    pinned_tag: c6dac08547bc30808953193e5c57ffe0c46cfcae
     backend: swagger
     swagger:
       files:
-        - docs/openapi/ghippo/v0.49.0.json
+        - docs/openapi/ghippo/v1.52.0.json
 
   kpanda:
     display_name: container-management
     repo_url: https://github.com/DaoCloud/daocloud-api-docs.git
-    pinned_tag: fdb1444c45f1b6daa07b27204906187fb3b72077
+    pinned_tag: c6dac08547bc30808953193e5c57ffe0c46cfcae
     backend: swagger
     swagger:
       files:
-        - docs/openapi/kpanda/v0.50.1.json
+        - docs/openapi/kpanda/v0.52.0.json
 
   insight:
     display_name: insight
     repo_url: https://github.com/DaoCloud/daocloud-api-docs.git
-    pinned_tag: fdb1444c45f1b6daa07b27204906187fb3b72077
+    pinned_tag: c6dac08547bc30808953193e5c57ffe0c46cfcae
     backend: swagger
     swagger:
       files:
-        - docs/openapi/insight/v0.41.0.json
+        - docs/openapi/insight/v1.46.0.json
 
   gmagpie:
     display_name: operations-management
     repo_url: https://github.com/DaoCloud/daocloud-api-docs.git
-    pinned_tag: fdb1444c45f1b6daa07b27204906187fb3b72077
+    pinned_tag: c6dac08547bc30808953193e5c57ffe0c46cfcae
     backend: swagger
     swagger:
       files:
@@ -44,16 +45,16 @@ sources:
     # abandoned and numbering restarted at 0.2x.x. v0.29.1 (2026-09-02) is
     # NEWER than v0.111.2 (2024-11-05), so do not pick the file by sorting
     # version numbers -- always check the upstream commit date.
-    pinned_tag: fdb1444c45f1b6daa07b27204906187fb3b72077
+    pinned_tag: c6dac08547bc30808953193e5c57ffe0c46cfcae
     backend: swagger
     swagger:
       files:
-        - docs/openapi/baize/v0.30.0.json
+        - docs/openapi/baize/v0.32.1.json
 
   amamba:
     display_name: workbench
     repo_url: https://github.com/DaoCloud/daocloud-api-docs.git
-    pinned_tag: fdb1444c45f1b6daa07b27204906187fb3b72077
+    pinned_tag: c6dac08547bc30808953193e5c57ffe0c46cfcae
     backend: swagger
     swagger:
       files:
@@ -62,79 +63,79 @@ sources:
   elasticsearch:
     display_name: elasticsearch
     repo_url: https://github.com/DaoCloud/daocloud-api-docs.git
-    pinned_tag: fdb1444c45f1b6daa07b27204906187fb3b72077
+    pinned_tag: c6dac08547bc30808953193e5c57ffe0c46cfcae
     backend: swagger
     swagger:
       files:
-        - docs/openapi/mcamel/elasticsearch/elasticsearch-v0.29.0.json
+        - docs/openapi/mcamel/elasticsearch/elasticsearch-v0.30.0.json
 
   kafka:
     display_name: kafka
     repo_url: https://github.com/DaoCloud/daocloud-api-docs.git
-    pinned_tag: fdb1444c45f1b6daa07b27204906187fb3b72077
+    pinned_tag: c6dac08547bc30808953193e5c57ffe0c46cfcae
     backend: swagger
     swagger:
       files:
-        - docs/openapi/mcamel/kafka/kafka-v0.31.0.json
+        - docs/openapi/mcamel/kafka/kafka-v0.32.0.json
 
   minio:
     display_name: minio
     repo_url: https://github.com/DaoCloud/daocloud-api-docs.git
-    pinned_tag: fdb1444c45f1b6daa07b27204906187fb3b72077
+    pinned_tag: c6dac08547bc30808953193e5c57ffe0c46cfcae
     backend: swagger
     swagger:
       files:
-        - docs/openapi/mcamel/minio/minio-v0.25.0.json
+        - docs/openapi/mcamel/minio/minio-v0.27.0.json
 
   mongodb:
     display_name: mongodb
     repo_url: https://github.com/DaoCloud/daocloud-api-docs.git
-    pinned_tag: fdb1444c45f1b6daa07b27204906187fb3b72077
+    pinned_tag: c6dac08547bc30808953193e5c57ffe0c46cfcae
     backend: swagger
     swagger:
       files:
-        - docs/openapi/mcamel/mongodb/mongodb-v0.20.0.json
+        - docs/openapi/mcamel/mongodb/mongodb-v0.21.0.json
 
   mysql:
     display_name: mysql
     repo_url: https://github.com/DaoCloud/daocloud-api-docs.git
-    pinned_tag: fdb1444c45f1b6daa07b27204906187fb3b72077
+    pinned_tag: c6dac08547bc30808953193e5c57ffe0c46cfcae
     backend: swagger
     swagger:
       files:
-        - docs/openapi/mcamel/mysql/mysql-v0.31.0.json
+        - docs/openapi/mcamel/mysql/mysql-v0.32.0.json
 
   postgresql:
     display_name: postgresql
     repo_url: https://github.com/DaoCloud/daocloud-api-docs.git
-    pinned_tag: fdb1444c45f1b6daa07b27204906187fb3b72077
+    pinned_tag: c6dac08547bc30808953193e5c57ffe0c46cfcae
     backend: swagger
     swagger:
       files:
-        - docs/openapi/mcamel/postgresql/postgresql-v0.22.1.json
+        - docs/openapi/mcamel/postgresql/postgresql-v0.23.0.json
 
   rabbitmq:
     display_name: rabbitmq
     repo_url: https://github.com/DaoCloud/daocloud-api-docs.git
-    pinned_tag: fdb1444c45f1b6daa07b27204906187fb3b72077
+    pinned_tag: c6dac08547bc30808953193e5c57ffe0c46cfcae
     backend: swagger
     swagger:
       files:
-        - docs/openapi/mcamel/rabbitmq/rabbitmq-v0.34.0.json
+        - docs/openapi/mcamel/rabbitmq/rabbitmq-v0.35.0.json
 
   redis:
     display_name: redis
     repo_url: https://github.com/DaoCloud/daocloud-api-docs.git
-    pinned_tag: fdb1444c45f1b6daa07b27204906187fb3b72077
+    pinned_tag: c6dac08547bc30808953193e5c57ffe0c46cfcae
     backend: swagger
     swagger:
       files:
-        - docs/openapi/mcamel/redis/redis-v0.31.0.json
+        - docs/openapi/mcamel/redis/redis-v0.32.0.json
 
   rocketmq:
     display_name: rocketmq
     repo_url: https://github.com/DaoCloud/daocloud-api-docs.git
-    pinned_tag: fdb1444c45f1b6daa07b27204906187fb3b72077
+    pinned_tag: c6dac08547bc30808953193e5c57ffe0c46cfcae
     backend: swagger
     swagger:
       files:
@@ -143,7 +144,7 @@ sources:
   seaweedfs:
     display_name: seaweedfs
     repo_url: https://github.com/DaoCloud/daocloud-api-docs.git
-    pinned_tag: fdb1444c45f1b6daa07b27204906187fb3b72077
+    pinned_tag: c6dac08547bc30808953193e5c57ffe0c46cfcae
     backend: swagger
     swagger:
       files:
@@ -152,7 +153,7 @@ sources:
   leopard:
     display_name: billing-center
     repo_url: https://github.com/DaoCloud/daocloud-api-docs.git
-    pinned_tag: fdb1444c45f1b6daa07b27204906187fb3b72077
+    pinned_tag: c6dac08547bc30808953193e5c57ffe0c46cfcae
     backend: swagger
     swagger:
       files:
@@ -161,7 +162,7 @@ sources:
   hydra:
     display_name: llm-studio
     repo_url: https://github.com/DaoCloud/daocloud-api-docs.git
-    pinned_tag: fdb1444c45f1b6daa07b27204906187fb3b72077
+    pinned_tag: c6dac08547bc30808953193e5c57ffe0c46cfcae
     backend: swagger
     swagger:
       files:
@@ -170,7 +171,7 @@ sources:
   virtnest:
     display_name: virtual-machines
     repo_url: https://github.com/DaoCloud/daocloud-api-docs.git
-    pinned_tag: fdb1444c45f1b6daa07b27204906187fb3b72077
+    pinned_tag: c6dac08547bc30808953193e5c57ffe0c46cfcae
     backend: swagger
     swagger:
       files:
@@ -179,11 +180,11 @@ sources:
   skoala:
     display_name: microservice-engine
     repo_url: https://github.com/DaoCloud/daocloud-api-docs.git
-    pinned_tag: fdb1444c45f1b6daa07b27204906187fb3b72077
+    pinned_tag: c6dac08547bc30808953193e5c57ffe0c46cfcae
     backend: swagger
     swagger:
       files:
-        - docs/openapi/skoala/v0.57.2.json
+        - docs/openapi/skoala/v0.57.3.json
 
   crane:
     display_name: business-cockpit

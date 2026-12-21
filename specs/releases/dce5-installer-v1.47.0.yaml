@@ -1,0 +1,141 @@
+# Scope: modules already present in daocloud-skills specs/sources.yaml;
+# this is not the complete dce5-installer module BOM.
+# Module versions are from the DCE v1.47.0 release manifest.
+# api_spec_version is kept separate because API-spec and product versions can differ.
+# coverage=latest_available means the exact product-version JSON was unavailable;
+# api_spec_version is the latest published JSON found in daocloud-api-docs at api_docs.commit.
+installer:
+  name: dce5-installer
+  version: v1.47.0
+  release_date: 2026-11-30
+
+api_docs:
+  repository: DaoCloud/daocloud-api-docs
+  commit: c6dac08547bc30808953193e5c57ffe0c46cfcae
+
+modules:
+  ghippo:
+    product_version: v1.52.0
+    api_spec_version: v1.52.0
+    api_spec: docs/openapi/ghippo/v1.52.0.json
+    coverage: exact
+
+  kpanda:
+    product_version: v0.52.0
+    api_spec_version: v0.52.0
+    api_spec: docs/openapi/kpanda/v0.52.0.json
+    coverage: exact
+
+  insight:
+    product_version: v1.46.0
+    api_spec_version: v1.46.0
+    api_spec: docs/openapi/insight/v1.46.0.json
+    coverage: exact
+
+  gmagpie:
+    product_version: v0.15.1
+    api_spec_version: v0.13.0
+    api_spec: docs/openapi/gmagpie/v0.13.0.json
+    coverage: latest_available
+
+  baize:
+    product_version: v0.32.1
+    api_spec_version: v0.32.1
+    api_spec: docs/openapi/baize/v0.32.1.json
+    coverage: exact
+
+  amamba:
+    product_version: v0.43.0
+    api_spec_version: v0.133.0
+    api_spec: docs/openapi/amamba/v0.133.0.json
+    coverage: latest_available
+
+  elasticsearch:
+    product_version: v0.30.0
+    api_spec_version: v0.30.0
+    api_spec: docs/openapi/mcamel/elasticsearch/elasticsearch-v0.30.0.json
+    coverage: exact
+
+  kafka:
+    product_version: v0.32.0
+    api_spec_version: v0.32.0
+    api_spec: docs/openapi/mcamel/kafka/kafka-v0.32.0.json
+    coverage: exact
+
+  minio:
+    product_version: v0.27.0
+    api_spec_version: v0.27.0
+    api_spec: docs/openapi/mcamel/minio/minio-v0.27.0.json
+    coverage: exact
+
+  mongodb:
+    product_version: v0.21.0
+    api_spec_version: v0.21.0
+    api_spec: docs/openapi/mcamel/mongodb/mongodb-v0.21.0.json
+    coverage: exact
+
+  mysql:
+    product_version: v0.32.0
+    api_spec_version: v0.32.0
+    api_spec: docs/openapi/mcamel/mysql/mysql-v0.32.0.json
+    coverage: exact
+
+  postgresql:
+    product_version: v0.23.0
+    api_spec_version: v0.23.0
+    api_spec: docs/openapi/mcamel/postgresql/postgresql-v0.23.0.json
+    coverage: exact
+
+  rabbitmq:
+    product_version: v0.35.0
+    api_spec_version: v0.35.0
+    api_spec: docs/openapi/mcamel/rabbitmq/rabbitmq-v0.35.0.json
+    coverage: exact
+
+  redis:
+    product_version: v0.32.0
+    api_spec_version: v0.32.0
+    api_spec: docs/openapi/mcamel/redis/redis-v0.32.0.json
+    coverage: exact
+
+  rocketmq:
+    product_version: v0.21.0
+    api_spec_version: v0.20.0
+    api_spec: docs/openapi/mcamel/rocketmq/rocketmq-v0.20.0.json
+    coverage: latest_available
+
+  seaweedfs:
+    product_version: v0.5.0
+    api_spec_version: v0.3.0
+    api_spec: docs/openapi/mcamel/seaweedfs/seaweedfs-v0.3.0.json
+    coverage: latest_available
+
+  leopard:
+    product_version: v0.20.0
+    api_spec_version: v0.17.1
+    api_spec: docs/openapi/leopard/v0.17.1.json
+    coverage: latest_available
+
+  hydra:
+    product_version: v0.21.3
+    api_spec_version: v0.17.0
+    api_spec: docs/openapi/hydra/v0.17.0.json
+    coverage: latest_available
+
+  virtnest:
+    product_version: v0.22.0
+    api_spec_version: v0.21.0
+    api_spec: docs/openapi/virtnest/v0.21.0.json
+    coverage: latest_available
+
+  skoala:
+    product_version: v0.58.0
+    api_spec_version: v0.57.3
+    api_spec: docs/openapi/skoala/v0.57.3.json
+    coverage: latest_available
+
+  crane:
+    product_version: v0.7.2
+    api_spec_version: v1alpha1
+    api_spec: specs/crane/crane.swagger.json
+    coverage: local
